@@ -297,6 +297,27 @@ section{transition: box-shadow .4s ease;}
 
 /* PROGRESS BAR */
 .progress-bar{position:fixed;top:0;left:0;height:2px;background:var(--gold);width:0%;z-index:9999;pointer-events:none;transition:width .1s linear}
+
+/* ---- hero service line + contact band ---- */
+.hero-service{margin-top:30px;font-size:1.05rem;line-height:1.6;color:var(--fg);opacity:.88;max-width:520px}
+.hero-sub{margin-top:12px;font-size:.82rem;line-height:1.7;letter-spacing:.01em;color:#8f8878;max-width:520px}
+[data-theme="light"] .hero-sub{color:#7d7666}
+[data-theme="light"] .hero-service{color:#6f6857}
+#contact{background:var(--bg2);border-top:1px solid var(--border);padding:104px 72px;text-align:center;position:relative}
+.contact-label{font-size:.58rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:24px}
+.contact-line{font-family:'Cormorant Garamond',serif;font-size:clamp(1.35rem,2.3vw,1.9rem);font-weight:300;line-height:1.55;max-width:640px;margin:0 auto 38px;color:var(--fg)}
+.contact-actions{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.contact-btn{display:inline-flex;align-items:center;gap:10px;padding:16px 30px;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;border:1px solid var(--border);color:var(--fg);transition:border-color .25s,color .25s,background .3s}
+.contact-btn.primary{background:var(--gold);border-color:var(--gold);color:#0d0d0d}
+.contact-btn:hover{border-color:var(--gold);color:var(--gold)}
+.contact-btn.primary:hover{background:transparent;color:var(--gold)}
+.nav-links li a[href="#contact"]{color:var(--gold)}
+@media(max-width:900px){
+  #contact{padding:72px 20px}
+  .contact-actions{flex-direction:column;align-items:stretch}
+  .contact-btn{justify-content:center}
+  .hero-service{font-size:.9rem}
+}
 </style>
 </head>
 <body>
@@ -315,6 +336,7 @@ section{transition: box-shadow .4s ease;}
       <li><a href="#kind">Work</a></li>
       <li><a href="#projects">Projects</a></li>
       <li><a href="#interests">Interests</a></li>
+      <li><a href="#contact">Contact</a></li>
     </ul>
     <button class="toggle-btn" id="themeToggle" aria-label="Toggle theme">
       <svg id="iconSun" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
@@ -330,6 +352,7 @@ section{transition: box-shadow .4s ease;}
   <a href="#kind" class="mobile-link">Work</a>
   <a href="#projects" class="mobile-link">Projects</a>
   <a href="#interests" class="mobile-link">Interests</a>
+  <a href="#contact" class="mobile-link">Contact</a>
 </div>
 
 <section id="hero">
@@ -340,6 +363,8 @@ section{transition: box-shadow .4s ease;}
       <span class="gold" id="typedLine2"></span>
     </h1>
     <p class="hero-body">I trade financial markets and build software products — <strong>mostly on my own</strong>, <em>figuring it out as I go.</em></p>
+    <p class="hero-service">I build websites for small businesses.</p>
+    <p class="hero-sub">Based in Bengaluru, working with clients anywhere.</p>
   </div>
 </section>
 
@@ -372,7 +397,7 @@ section{transition: box-shadow .4s ease;}
     <div>
       <div class="about-name-tag">Farman J · 23</div>
       <h2 class="about-headline">Most of what I do,<br>I figured out by doing.</h2>
-      <p class="about-body">Hey — I'm <strong>Farman</strong>. I'm 22, based in India, and I spend my time trading financial markets and building small software products.<br><br>I started with trading, spent a long time learning how markets actually work, and eventually built <strong>my own strategy</strong> around it. Along the way I got into building web products too — because I enjoy creating things that solve real problems.<br><br>No shortcuts, no team. Just discipline and a lot of iteration.</p>
+      <p class="about-body">Hey — I'm <strong>Farman</strong>. I'm 23, based in India, and I spend my time trading financial markets and building small software products.<br><br>I started with trading, spent a long time learning how markets actually work, and eventually built <strong>my own strategy</strong> around it. Along the way I got into building web products too — because I enjoy creating things that solve real problems.<br><br>No shortcuts, no team. Just discipline and a lot of iteration.</p>
     </div>
   </div>
 </section>
@@ -509,6 +534,18 @@ section{transition: box-shadow .4s ease;}
 <button class="back-top" id="backTop" aria-label="Back to top">
   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
 </button>
+
+<section id="contact">
+  <div class="sec-num">06</div>
+  <div class="contact-label">Contact</div>
+  <p class="contact-line">If you need a website, email me and tell me what you're building.</p>
+  <div class="contact-actions">
+    <a class="contact-btn primary" href="mailto:falcondev24@gmail.com">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+      Email me
+    </a>
+  </div>
+</section>
 
 <footer>
   <div class="footer-logo">FJ</div>
