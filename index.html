@@ -97,7 +97,8 @@ section{padding:88px 72px;border-bottom:1px solid var(--border)}
 
 /* PROJECTS */
 #projects{background:var(--bg2)}
-.projects-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);margin-bottom:1px}
+.projects-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);margin-bottom:1px}
+@media(min-width:901px) and (max-width:1100px){.projects-grid{grid-template-columns:repeat(2,1fr)}}
 .project-card{background:var(--bg2);padding:36px 32px;display:flex;flex-direction:column;gap:10px;transition:background .2s,transform .3s ease,box-shadow .3s ease}
 .project-card:hover{transform:translateY(-4px);box-shadow:0 12px 32px rgba(201,168,76,0.12)}
 .project-icon{color:var(--gold)}
@@ -452,6 +453,13 @@ section{transition: box-shadow .4s ease;}
       <div class="project-name">Prayer Tracker</div>
       <p class="project-desc">A personal tracker I built to stay consistent with my daily prayers — simple, clean, and purposeful.</p>
       <a href="https://farman024.github.io/Prayer-Tracker/" target="_blank" class="project-open">Open &#8599;</a>
+    </div>
+    <div class="project-card">
+      <div class="project-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><circle cx="12" cy="8.5" r="1.1"/><circle cx="9" cy="13" r="1.1"/><circle cx="15" cy="13" r="1.1"/><path d="M12 9.6v1.9M10.05 12.6h3.9"/></svg></div>
+      <div class="project-type">AI Product</div>
+      <div class="project-name">LexAI</div>
+      <p class="project-desc">A contract analyzer that reads an agreement and flags the clauses that could cost you. Risk score, plain English, and what to ask for instead.</p>
+      <a href="lexai/" class="project-open">Open &#8599;</a>
     </div>
   </div>
   <a href="https://github.com/farman024" target="_blank" class="github-row reveal">

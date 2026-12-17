@@ -53,7 +53,7 @@ The site features:
 | Prayer Tracker | Hijri-date prayer accountability tracker | [Live](https://farman024.github.io/Prayer-Tracker/) |
 | Commander's Checklist | Terminal-aesthetic productivity system | [Live](https://commanders-checklist.netlify.app/) |
 | Global War Room | Discipline-first trader accountability hub | [Live](https://globalwarroom.netlify.app/) |
-| LexAI | AI contract analyzer with Razorpay payments | [Live](https://trylexai.netlify.app/) |
+| LexAI | AI contract analyzer, sold as a self-hosted kit | [Live](lexai/) |
 | AI Tools Hub | 114 free AI tools in one place | [Live](https://try-free-ai-tools-hub.netlify.app/) |
 
 ---
