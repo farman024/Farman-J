@@ -8,7 +8,7 @@
 
 ## Who I Am
 
-I'm a 22 year old solo indie builder and prop firm trader based in Bangalore, India.
+I'm a 23 year old solo indie builder and prop firm trader based in Bangalore, India.
 
 I build web apps, SaaS tools, and AI-powered products — entirely from my phone until recently. I trade XAUUSD, US30, NAS100, and crypto futures using a disciplined SMC-based approach.
 
