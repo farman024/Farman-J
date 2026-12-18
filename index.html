@@ -312,11 +312,17 @@ section{transition: box-shadow .4s ease;}
 .contact-btn:hover{border-color:var(--gold);color:var(--gold)}
 .contact-btn.primary:hover{background:transparent;color:var(--gold)}
 .nav-links li a[href="#contact"]{color:var(--gold)}
+.contact-email{margin-top:22px;font-size:.78rem;letter-spacing:.04em;color:var(--muted)}
+.contact-email a{color:var(--fg);text-decoration:underline;text-decoration-color:var(--border);text-underline-offset:3px}
+.contact-email a:hover{text-decoration-color:var(--gold)}
+.contact-copy{margin-left:12px;background:none;border:0;color:var(--gold);font:inherit;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.contact-copy:hover{color:var(--fg)}
 @media(max-width:900px){
   #contact{padding:72px 20px}
   .contact-actions{flex-direction:column;align-items:stretch}
   .contact-btn{justify-content:center}
   .hero-service{font-size:.9rem}
+  .contact-copy{margin-left:0;display:block;margin-top:10px}
 }
 </style>
 </head>
@@ -545,6 +551,7 @@ section{transition: box-shadow .4s ease;}
       Email me
     </a>
   </div>
+  <p class="contact-email">Or copy the address: <a href="mailto:falcondev24@gmail.com">falcondev24@gmail.com</a> <button type="button" class="contact-copy" id="copyEmail" aria-label="Copy email address to clipboard">Copy email</button></p>
 </section>
 
 <footer>
@@ -781,6 +788,22 @@ window.addEventListener('scroll', () => {
   const total = document.documentElement.scrollHeight - window.innerHeight;
   progressBar.style.width = (window.scrollY / total * 100) + '%';
 }, {passive:true});
+
+// Copy email fallback (works even without a default mail app)
+document.getElementById('copyEmail').addEventListener('click', async function(){
+  const email = 'falcondev24@gmail.com';
+  let copied = false;
+  try{ await navigator.clipboard.writeText(email); copied = true; }
+  catch{
+    const ta = document.createElement('textarea');
+    ta.value = email; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try{ copied = document.execCommand('copy'); }catch{}
+    ta.remove();
+  }
+  this.textContent = copied ? 'Copied' : 'Select the address above';
+  setTimeout(() => { this.textContent = 'Copy email'; }, 2200);
+});
 </script>
 </body>
 </html>
