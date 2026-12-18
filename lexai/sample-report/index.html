@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LexAI sample report — Contract Analyzer | Farman J</title>
+<meta name="description" content="A full LexAI contract analysis: risk score 6 out of 10 and five flagged clauses, each with what it means and what to ask for instead. Run on a sample confidentiality agreement written for the demo.">
+<meta name="author" content="Farman J">
+<meta name="theme-color" content="#0d0d0d">
+<meta property="og:type" content="website">
+<meta property="og:title" content="LexAI sample report — Contract Analyzer">
+<meta property="og:description" content="Risk score 6/10 and five flagged clauses from one LexAI analysis, on a sample confidentiality agreement.">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:url" content="https://farman024.github.io/Farman-J/lexai/sample-report/">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+
+:root{--bg:#0d0d0d;--bg2:#141414;--fg:#f0ece4;--muted:#6b6457;--gold:#c9a84c;--border:rgba(255,255,255,0.07);--card:#181818}
+[data-theme="light"]{--bg:#f5f2ed;--bg2:#edeae4;--fg:#111;--muted:#888070;--gold:#a07828;--border:rgba(0,0,0,0.09);--card:#e8e4dc}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font-family:'DM Sans',sans-serif;font-weight:300;overflow-x:hidden;transition:background .3s,color .3s;cursor:none}
+
+/* CURSOR */
+.cur{width:8px;height:8px;background:var(--gold);border-radius:50%;position:fixed;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:transform .15s;top:0;left:0;opacity:0}
+.cur-ring{width:30px;height:30px;border:1px solid rgba(201,168,76,0.4);border-radius:50%;position:fixed;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);top:0;left:0;opacity:0}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;height:62px;padding:0 48px;display:flex;justify-content:space-between;align-items:center;background:var(--bg);border-bottom:1px solid var(--border);transition:background .3s}
+.nav-logo{font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-weight:600;letter-spacing:.12em;color:var(--fg);text-decoration:none;transition:color .2s}
+.nav-logo:hover{color:var(--gold)}
+.nav-right{display:flex;align-items:center;gap:24px}
+.nav-links{display:flex;gap:28px;list-style:none}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:.7rem;letter-spacing:.12em;transition:color .2s;position:relative}
+.nav-links a:hover{color:var(--fg)}
+.nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:1px;background:var(--gold);transition:width .3s}
+.nav-links a.active{color:var(--fg)}
+.nav-links a.active::after{width:100%}
+.toggle-btn{width:32px;height:32px;border:1px solid var(--border);background:transparent;cursor:none;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--muted);transition:all .2s;flex-shrink:0}
+.toggle-btn:hover{border-color:var(--gold);color:var(--gold)}
+.hamburger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:none;padding:4px}
+.hamburger span{display:block;width:22px;height:1.5px;background:var(--fg);transition:all .3s}
+.hamburger.open span:nth-child(1){transform:translateY(6.5px) rotate(45deg)}
+.hamburger.open span:nth-child(2){opacity:0}
+.hamburger.open span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
+.mobile-menu{display:none;flex-direction:column;position:fixed;top:62px;left:0;right:0;background:var(--bg);border-bottom:1px solid var(--border);z-index:190;transition:background .3s}
+.mobile-menu.open{display:flex}
+.mobile-menu a{padding:16px 24px;color:var(--muted);text-decoration:none;font-size:.78rem;letter-spacing:.1em;border-bottom:1px solid var(--border);transition:color .2s}
+.mobile-menu a:hover{color:var(--fg)}
+
+/* FOOTER */
+footer{padding:36px 72px;display:flex;align-items:center;justify-content:space-between}
+.footer-logo{font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:300;color:var(--muted)}
+.footer-copy{font-size:.63rem;letter-spacing:.1em;color:var(--muted)}
+.footer-socials{display:flex;gap:16px;align-items:center}
+.footer-social{color:var(--muted);transition:color .2s;display:flex;align-items:center}
+.footer-social:hover{color:var(--gold)}
+
+/* PROGRESS BAR */
+.progress-bar{position:fixed;top:0;left:0;height:2px;background:var(--gold);width:0%;z-index:9999;pointer-events:none;transition:width .1s linear}
+
+/* PAGE HEAD */
+.lex-head{padding:120px 72px 64px;position:relative}
+.lex-back{display:inline-flex;align-items:center;gap:8px;font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);text-decoration:none;margin-bottom:40px;transition:color .2s}
+.lex-back:hover{color:var(--gold)}
+.section-label{font-size:.6rem;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);margin-bottom:20px}
+.lex-title{font-family:'Cormorant Garamond',serif;font-size:clamp(2.6rem,7vw,5rem);font-weight:300;line-height:1;letter-spacing:-.02em;margin-bottom:24px}
+.lex-title span{color:var(--gold)}
+.lex-head-sub{font-family:'Cormorant Garamond',serif;font-size:clamp(1.05rem,2vw,1.35rem);font-style:italic;color:var(--muted);line-height:1.75;max-width:640px}
+
+/* REPORT BODY — the app's own black and gold */
+.lex-body{
+  --lex-fg:#e8e6de;--lex-mut:#a9a49a;--lex-dim:#8f8a80;--lex-line:#2a2a26;
+  --lex-gold:#c9a84c;--lex-gold-2:#e8c97a;--lex-surf:#111110;
+  --rp-med:#c9a84c;--rp-high:#e05c4b;--rp-low:#4f9e7d;
+  background:#0a0a08;color:var(--lex-fg);
+  border-top:1px solid var(--border);border-bottom:1px solid var(--border);
+  padding:80px 72px;
+}
+[data-theme="light"] .lex-body{
+  --lex-fg:#151310;--lex-mut:#5f5849;--lex-dim:#7b7464;--lex-line:rgba(0,0,0,.14);
+  --lex-gold:#a07828;--lex-gold-2:#7d5c1c;--lex-surf:#ece7dd;
+  --rp-med:#8a6410;--rp-high:#b03a29;--rp-low:#2c6b51;
+  background:var(--bg2);
+}
+.lex-inner{max-width:880px;margin:0 auto}
+.lex-body p,.lex-body li,.lex-body dd{font-family:'DM Sans',sans-serif;font-weight:300}
+
+/* report masthead */
+.rp-top{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;border-bottom:1px solid var(--lex-line);padding-bottom:26px}
+.rp-eyebrow{font-family:'DM Mono',monospace;font-size:.66rem;letter-spacing:.24em;text-transform:uppercase;color:var(--lex-gold);margin-bottom:12px}
+.rp-state{font-family:'Playfair Display',serif;font-weight:900;font-size:clamp(1.7rem,5.4vw,2.5rem);line-height:1.05;letter-spacing:-.02em}
+.rp-score{text-align:right;flex-shrink:0}
+.rp-score-label{font-family:'DM Mono',monospace;font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--lex-dim);margin-bottom:4px}
+.rp-score-num{font-family:'Playfair Display',serif;font-weight:900;font-size:clamp(2.2rem,7vw,3.1rem);line-height:1;color:var(--lex-gold)}
+.rp-score-num small{font-size:.42em;font-weight:700;color:inherit;opacity:.72}
+
+/* report meta */
+.rp-meta{display:grid;gap:0;margin-top:26px}
+.rp-meta>div{display:grid;gap:4px;padding:12px 0;border-bottom:1px solid var(--lex-line)}
+.rp-meta dt{font-family:'DM Mono',monospace;font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;color:var(--lex-gold)}
+.rp-meta dd{font-size:.86rem;line-height:1.6;color:var(--lex-mut)}
+
+/* sample note */
+.rp-note{margin-top:22px;font-family:'DM Mono',monospace;font-size:.68rem;line-height:1.8;letter-spacing:.02em;color:var(--lex-dim);border-left:2px solid var(--lex-gold);padding-left:14px}
+
+/* summary */
+.rp-summary{margin-top:34px;background:var(--lex-surf);border:1px solid var(--lex-line);border-left:2px solid var(--lex-gold);padding:24px 26px}
+.rp-summary p{font-size:.95rem;line-height:1.8;color:var(--lex-fg)}
+
+/* clauses */
+.rp-clauses-label{margin-top:44px;font-family:'DM Mono',monospace;font-size:.62rem;letter-spacing:.24em;text-transform:uppercase;color:var(--lex-dim);padding-bottom:12px;border-bottom:1px solid var(--lex-line)}
+.rp-clause{border-bottom:1px solid var(--lex-line);padding:26px 0}
+.rp-clause:last-of-type{border-bottom:none;padding-bottom:8px}
+.rp-clause-head{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:12px}
+.rp-clause-name{font-family:'Playfair Display',serif;font-weight:700;font-size:clamp(1.1rem,3.4vw,1.3rem);line-height:1.3;letter-spacing:-.01em}
+.rp-pill{font-family:'DM Mono',monospace;font-size:.58rem;letter-spacing:.16em;text-transform:uppercase;padding:3px 9px;border:1px solid currentColor;white-space:nowrap}
+.rp-pill.med{color:var(--rp-med);background:rgba(201,168,76,.08)}
+.rp-pill.high{color:var(--rp-high);background:rgba(224,92,75,.08)}
+.rp-pill.low{color:var(--rp-low);background:rgba(79,158,125,.09)}
+.rp-clause-text{font-size:.94rem;line-height:1.8;color:var(--lex-mut);margin-bottom:16px;max-width:44em}
+.rp-clause-fix{font-size:.92rem;line-height:1.75;color:var(--lex-gold-2);padding-top:14px;border-top:1px solid var(--lex-line);max-width:44em}
+.rp-clause-fix .rp-arrow{color:var(--lex-gold);margin-right:8px;font-family:'DM Mono',monospace}
+
+/* cta */
+.rp-cta{margin-top:34px;padding-top:36px;border-top:1px solid var(--lex-line);display:flex;align-items:center;justify-content:space-between;gap:28px;flex-wrap:wrap}
+.rp-cta-copy h2{font-family:'Playfair Display',serif;font-weight:700;font-size:clamp(1.3rem,4vw,1.7rem);line-height:1.2;letter-spacing:-.02em;margin-bottom:8px}
+.rp-cta-copy p{font-size:.9rem;line-height:1.7;color:var(--lex-mut);max-width:32em}
+.rp-cta-row{display:flex;flex-wrap:wrap;gap:12px}
+.lex-btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 24px;font-family:'DM Mono',monospace;font-size:.72rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--lex-gold);text-decoration:none;transition:background .2s,color .2s,border-color .2s}
+.lex-btn-solid{background:var(--lex-gold);color:#0a0a08}
+.lex-btn-solid:hover{background:var(--lex-gold-2);border-color:var(--lex-gold-2);color:#0a0a08}
+.lex-btn-ghost{background:transparent;color:var(--lex-gold)}
+.lex-btn-ghost:hover{background:rgba(201,168,76,.1);color:var(--lex-gold-2)}
+
+@media(min-width:720px){
+  .rp-meta{grid-template-columns:1fr 1fr;column-gap:32px}
+  .rp-meta>div:nth-child(1),.rp-meta>div:nth-child(2){border-top:1px solid var(--lex-line)}
+  .rp-summary{padding:28px 30px}
+}
+@media(max-width:560px){
+  .rp-top{flex-direction:column;align-items:flex-start;gap:18px}
+  .rp-score{text-align:left}
+}
+@media(max-width:900px){
+  nav{padding:0 20px}
+  .nav-links{display:none}
+  .hamburger{display:flex;cursor:none}
+  .toggle-btn{cursor:none}
+  .lex-head{padding:96px 20px 48px}
+  .lex-body{padding:52px 20px}
+  .rp-top{gap:14px}
+  .rp-score{text-align:left}
+  .rp-clause{padding:22px 0}
+  .rp-cta{padding-top:32px;margin-top:40px}
+  footer{padding:28px 20px;flex-direction:column;gap:10px;text-align:center}
+  .footer-socials{justify-content:center}
+}
+
+/* GRAIN */
+body::after{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");opacity:.025;pointer-events:none;z-index:998}
+
+</style>
+</head>
+<body>
+<div class="progress-bar" id="progressBar"></div>
+<div class="cur" id="cur"></div>
+<div class="cur-ring" id="curRing"></div>
+
+<nav>
+  <a href="../../" class="nav-logo">FJ</a>
+  <div class="nav-right">
+    <ul class="nav-links">
+      <li><a href="../../#about">About</a></li>
+      <li><a href="../../#family">Family</a></li>
+      <li><a href="../../#kind">Work</a></li>
+      <li><a href="../../#projects" class="active">Projects</a></li>
+      <li><a href="../../#interests">Interests</a></li>
+      <li><a href="../../#contact">Contact</a></li>
+    </ul>
+    <button class="toggle-btn" id="themeToggle" aria-label="Toggle theme">
+      <svg id="iconSun" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+      <svg id="iconMoon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="display:none"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+    </button>
+    <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="../../#about" class="mobile-link">About</a>
+  <a href="../../#family" class="mobile-link">Family</a>
+  <a href="../../#kind" class="mobile-link">Work</a>
+  <a href="../../#projects" class="mobile-link">Projects</a>
+  <a href="../../#interests" class="mobile-link">Interests</a>
+  <a href="../../#contact" class="mobile-link">Contact</a>
+</div>
+
+<main>
+
+<section class="lex-head">
+  <a class="lex-back" href="../">&#8592; LexAI</a>
+  <div class="section-label">Sample report</div>
+  <h1 class="lex-title">What comes back<span>.</span></h1>
+  <p class="lex-head-sub">One full analysis, exactly as LexAI returned it: a risk score, then every clause it flagged, what the clause does to you, and what to ask for instead.</p>
+</section>
+
+<section class="lex-body" aria-label="Sample LexAI analysis report">
+  <div class="lex-inner">
+
+    <div class="rp-top">
+      <div>
+        <p class="rp-eyebrow">AI-powered legal intelligence</p>
+        <h2 class="rp-state">Analysis Complete</h2>
+      </div>
+      <div class="rp-score">
+        <p class="rp-score-label">Risk score</p>
+        <p class="rp-score-num">6<small>/10</small></p>
+      </div>
+    </div>
+
+    <dl class="rp-meta">
+      <div><dt>Agreement</dt><dd>Confidentiality agreement, sample text written for this demo</dd></div>
+      <div><dt>Clauses flagged</dt><dd>5</dd></div>
+    </dl>
+
+    <p class="rp-note">Sample report: this analysis came from a made-up confidentiality agreement written for the demo. It is not a client contract, and not legal advice.</p>
+
+    <div class="rp-summary">
+      <p>This confidentiality agreement obligates the recipient to keep disclosed information secret for five years, limits its use to evaluating a business relationship, and imposes strict remedies if breached. The agreement is fairly standard but includes strong injunctive relief and attorney-fee provisions that could be costly for the recipient.</p>
+    </div>
+
+    <p class="rp-clauses-label">Identified risk clauses</p>
+
+    <article class="rp-clause">
+      <div class="rp-clause-head">
+        <h3 class="rp-clause-name">Obligations of Receiving Party</h3>
+        <span class="rp-pill med">Medium</span>
+      </div>
+      <p class="rp-clause-text">The clause requires the recipient to keep all confidential information secret, use it only for evaluating a potential deal, and restrict access to certain employees. It limits the recipient's flexibility to use the information for other legitimate purposes and imposes a broad duty of confidentiality.</p>
+      <p class="rp-clause-fix"><span class="rp-arrow" aria-hidden="true">&#8594;</span>Negotiate a narrower use scope (e.g., only for specific project activities) and clarify that employees must be bound by a separate written confidentiality agreement.</p>
+    </article>
+
+    <article class="rp-clause">
+      <div class="rp-clause-head">
+        <h3 class="rp-clause-name">Term and Termination</h3>
+        <span class="rp-pill med">Medium</span>
+      </div>
+      <p class="rp-clause-text">The agreement remains in effect for five years from the last disclosure, which is longer than typical for many NDAs. The recipient must return or destroy all confidential information upon termination, which could be burdensome if the information is still needed for ongoing work.</p>
+      <p class="rp-clause-fix"><span class="rp-arrow" aria-hidden="true">&#8594;</span>Shorten the term to three years or tie it to the duration of the business relationship, and add a clause allowing the recipient to retain information for a reasonable period after termination for legitimate business purposes.</p>
+    </article>
+
+    <article class="rp-clause">
+      <div class="rp-clause-head">
+        <h3 class="rp-clause-name">Remedies</h3>
+        <span class="rp-pill high">High</span>
+      </div>
+      <p class="rp-clause-text">The clause allows the disclosing party to seek injunctive relief and specific performance without posting a bond, and awards attorneys' fees to the prevailing party. This creates a high financial risk for the recipient if a breach occurs, even a minor one.</p>
+      <p class="rp-clause-fix"><span class="rp-arrow" aria-hidden="true">&#8594;</span>Add a limitation that injunctive relief requires a bond or that attorneys' fees are limited to a reasonable amount, and consider a cap on damages.</p>
+    </article>
+
+    <article class="rp-clause">
+      <div class="rp-clause-head">
+        <h3 class="rp-clause-name">Governing Law</h3>
+        <span class="rp-pill low">Low</span>
+      </div>
+      <p class="rp-clause-text">The agreement is governed by the laws of a specified state, which may be less favorable if the recipient is located elsewhere. However, this is a standard clause and generally not a major risk unless the state has particularly harsh enforcement practices.</p>
+      <p class="rp-clause-fix"><span class="rp-arrow" aria-hidden="true">&#8594;</span>Negotiate a neutral governing law (e.g., the state where the recipient is headquartered) or include a clause allowing arbitration in a mutually agreed location.</p>
+    </article>
+
+    <article class="rp-clause">
+      <div class="rp-clause-head">
+        <h3 class="rp-clause-name">Exclusions</h3>
+        <span class="rp-pill low">Low</span>
+      </div>
+      <p class="rp-clause-text">This clause lists common exclusions such as public domain information and information required by law. It is standard and does not pose significant risk.</p>
+      <p class="rp-clause-fix"><span class="rp-arrow" aria-hidden="true">&#8594;</span>No change needed, but ensure the exclusions are clearly understood and documented.</p>
+    </article>
+
+    <div class="rp-cta">
+      <div class="rp-cta-copy">
+        <h2>Run your own contract through it</h2>
+        <p>LexAI is sold as a kit you own: deploy it on your own Netlify account with your own Groq key, or try the hosted app first.</p>
+      </div>
+      <div class="rp-cta-row">
+        <a class="lex-btn lex-btn-solid" href="https://contra.com/products/1IpFE576-lex-ai-self-hosted-contract-risk-analyzer" target="_blank" rel="noopener">Get the kit &mdash; $30</a>
+        <a class="lex-btn lex-btn-ghost" href="https://trylexai.netlify.app" target="_blank" rel="noopener">Open the live app</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="footer-logo">FJ</div>
+  <div class="footer-socials">
+    <a href="https://github.com/farman024" target="_blank" class="footer-social" aria-label="GitHub">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+    </a>
+    <a href="https://twitter.com/Farman__24__" target="_blank" class="footer-social" aria-label="Twitter">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/></svg>
+    </a>
+  </div>
+  <div class="footer-copy">Farman J &middot; 2026</div>
+</footer>
+
+<script>
+// Theme toggle — same behaviour as the rest of the site, shared key
+const html = document.documentElement;
+const sun = document.getElementById('iconSun');
+const moon = document.getElementById('iconMoon');
+function setTheme(t) {
+  html.setAttribute('data-theme', t);
+  sun.style.display = t === 'dark' ? 'block' : 'none';
+  moon.style.display = t === 'light' ? 'block' : 'none';
+  localStorage.setItem('fj-theme', t);
+}
+setTheme(localStorage.getItem('fj-theme') || 'dark');
+document.getElementById('themeToggle').addEventListener('click', () => {
+  setTheme(html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+});
+
+// Hamburger
+const hb = document.getElementById('hamburger');
+const mm = document.getElementById('mobileMenu');
+hb.addEventListener('click', () => { hb.classList.toggle('open'); mm.classList.toggle('open'); });
+document.querySelectorAll('.mobile-link').forEach(l => l.addEventListener('click', () => {
+  hb.classList.remove('open'); mm.classList.remove('open');
+}));
+
+// Custom cursor (desktop only)
+const cur = document.getElementById('cur');
+const ring = document.getElementById('curRing');
+let mx = 0, my = 0, rx = 0, ry = 0;
+document.addEventListener('mousemove', e => {
+  mx = e.clientX; my = e.clientY;
+  cur.style.opacity = '1'; ring.style.opacity = '1';
+  cur.style.left = mx + 'px';
+  cur.style.top = my + 'px';
+});
+(function anim() {
+  rx += (mx - rx) * 0.12;
+  ry += (my - ry) * 0.12;
+  ring.style.left = rx + 'px';
+  ring.style.top = ry + 'px';
+  requestAnimationFrame(anim);
+})();
+document.querySelectorAll('a, button').forEach(el => {
+  el.addEventListener('mouseenter', () => {
+    cur.style.transform = 'translate(-50%,-50%) scale(2.5)';
+    ring.style.transform = 'translate(-50%,-50%) scale(1.4)';
+    ring.style.borderColor = 'rgba(201,168,76,0.7)';
+  });
+  el.addEventListener('mouseleave', () => {
+    cur.style.transform = 'translate(-50%,-50%) scale(1)';
+    ring.style.transform = 'translate(-50%,-50%) scale(1)';
+    ring.style.borderColor = 'rgba(201,168,76,0.4)';
+  });
+});
+
+// Progress bar
+const progressBar = document.getElementById('progressBar');
+window.addEventListener('scroll', () => {
+  const total = document.documentElement.scrollHeight - window.innerHeight;
+  progressBar.style.width = (window.scrollY / total * 100) + '%';
+}, {passive: true});
+</script>
+
+</body>
+</html>
