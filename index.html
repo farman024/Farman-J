@@ -70,16 +70,6 @@ section{padding:88px 72px;border-bottom:1px solid var(--border)}
 .about-body{font-size:.86rem;line-height:1.95;color:var(--muted)}
 .about-body strong{color:var(--fg);font-weight:500}
 
-/* FAMILY */
-#family{background:var(--bg2)}
-.family-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border)}
-.family-card{background:var(--bg2);padding:44px 36px;transition:background .2s,transform .3s ease,box-shadow .3s ease}
-.family-card:hover{transform:translateY(-4px);box-shadow:0 12px 32px rgba(201,168,76,0.12)}
-.family-icon{margin-bottom:18px;color:var(--muted)}
-.family-role{font-size:.6rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
-.family-name{font-family:'Cormorant Garamond',serif;font-size:1.8rem;font-weight:300;margin-bottom:6px}
-.family-detail{font-size:.74rem;color:var(--muted)}
-
 /* KIND */
 #kind{background:var(--bg)}
 .kind-grid{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:start}
@@ -164,7 +154,6 @@ footer{padding:36px 72px;display:flex;align-items:center;justify-content:space-b
   .hero-left{padding:60px 20px}
   section{padding:56px 20px}
   .about-grid{grid-template-columns:1fr;gap:32px}
-  .family-grid{grid-template-columns:1fr}
   .kind-grid{grid-template-columns:1fr;gap:44px}
   .projects-grid{grid-template-columns:1fr}
   .interest-view{display:none}
@@ -174,7 +163,6 @@ footer{padding:36px 72px;display:flex;align-items:center;justify-content:space-b
   .hero-name{font-size:2.8rem}
   .hero-right{height:90vw}
   .kind-badge{font-size:2.8rem}
-  .family-card{padding:28px 20px}
   .project-card{padding:24px 20px}
 }
 
@@ -275,12 +263,6 @@ section{position:relative}
   outline-offset: -1px;
   box-shadow: inset 0 0 60px rgba(201,168,76,0.03);
 }
-#family{
-  outline: 1px solid rgba(201,168,76,0.12);
-  outline-offset: -1px;
-  box-shadow: inset 0 0 60px rgba(201,168,76,0.03);
-}
-
 /* SECTION CLICK GLOW */
 section.sec-glow{
   box-shadow: 0 0 0 1px var(--gold), 0 0 32px rgba(201,168,76,0.18), inset 0 0 40px rgba(201,168,76,0.04);
